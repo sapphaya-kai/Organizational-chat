@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="วงคุย พื้นที่สนทนาขององค์กร">
+  <title>วงคุย · แชตองค์กร</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="top-brand">
+        <button type="button" id="open-navigation" class="icon-button mobile-menu" aria-label="เปิดรายการแชต" aria-controls="workspace-panel" aria-expanded="false" data-icon="menu"></button>
+        <a class="brand" href="./index.html" aria-label="วงคุย หน้าหลัก">
+          <span class="brand-mark" data-icon="brand"></span>
+          <span>วงคุย<span class="brand-period">.</span></span>
+        </a>
+        <span class="brand-caption">แชตองค์กร</span>
+      </div>
+      <button type="button" id="open-search" class="search-trigger">
+        <span data-icon="search"></span><span class="search-label">ค้นหาข้อความ ผู้คน หรือไฟล์</span><kbd>Ctrl K</kbd>
+      </button>
+      <div class="top-actions">
+        <button type="button" id="open-directory" class="icon-button directory-trigger" aria-label="รายชื่อเพื่อนร่วมงาน" title="รายชื่อเพื่อนร่วมงาน" data-icon="users"></button>
+        <button type="button" id="open-profile" class="profile-trigger" aria-label="สถานะของฉัน" title="สถานะของฉัน"></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <button type="button" id="drawer-shade" class="drawer-shade" aria-label="ปิดแถบด้านข้าง" hidden></button>
+      <aside class="sidebar" id="workspace-panel" aria-label="รายการแชต">
+        <div class="workspace-card">
+          <span class="workspace-icon" data-icon="building"></span>
+          <div><strong>บ้านงานสตูดิโอ</strong><small>พื้นที่ทำงานของทีม</small></div>
+        </div>
+        <nav class="sidebar-nav" aria-label="ห้องและข้อความส่วนตัว">
+          <section class="nav-section" aria-labelledby="rooms-title">
+            <div class="section-heading"><h2 id="rooms-title">ช่องสนทนา</h2><button type="button" id="new-room" class="icon-button compact" aria-label="สร้างช่องสนทนา" title="สร้างช่องสนทนา" data-icon="plus"></button></div>
+            <div class="nav-list" id="room-list"></div>
+          </section>
+          <section class="nav-section" aria-labelledby="dm-title">
+            <div class="section-heading"><h2 id="dm-title">ข้อความส่วนตัว</h2><button type="button" id="new-dm" class="icon-button compact" aria-label="เริ่มข้อความส่วนตัว" title="เริ่มข้อความส่วนตัว" data-icon="plus"></button></div>
+            <div class="nav-list" id="dm-list"></div>
+          </section>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="sidebar-footer-icon" data-icon="shield"></span>
+          <span>พื้นที่ทดลอง<span class="footer-dot" aria-hidden="true">·</span>ข้อมูลในเบราว์เซอร์นี้</span>
+        </div>
+      </aside>
+
+      <main class="chat" aria-label="บทสนทนา">
+        <header class="chat-header">
+          <div class="room-identity">
+            <div id="room-symbol"></div>
+            <div class="room-heading"><h1 id="room-title"></h1><p id="room-subtitle"></p></div>
+          </div>
+          <div class="room-actions">
+            <button type="button" id="mute-room" class="icon-button framed" aria-label="ปิดการแจ้งเตือน" title="ปิดการแจ้งเตือน"></button>
+            <button type="button" id="toggle-details" class="icon-button framed details-toggle" aria-controls="details-panel" aria-label="ข้อมูลห้อง" title="ข้อมูลห้อง" data-icon="panel"></button>
+          </div>
+        </header>
+        <div id="pin-slot" class="pin-slot"></div>
+        <section id="transcript" class="transcript" aria-label="ข้อความในห้อง" tabindex="0">
+          <div id="messages" class="messages" role="log" aria-label="ข้อความ"></div>
+        </section>
+
+        <div class="composer-area">
+          <form id="composer" class="composer">
+            <div id="quote-preview" class="composer-preview" hidden></div>
+            <div id="attachment-preview" class="composer-preview" hidden></div>
+            <label class="sr-only" for="message-input">เขียนข้อความ</label>
+            <textarea id="message-input" rows="1" maxlength="4000" placeholder="เขียนข้อความ..."></textarea>
+            <div class="composer-tools">
+              <div class="composer-shortcuts">
+                <input type="file" id="attachment-input" hidden>
+                <button type="button" id="attach-button" class="icon-button" aria-label="แนบไฟล์" title="แนบไฟล์" data-icon="clip"></button>
+                <span class="tool-divider" aria-hidden="true"></span>
+                <button type="button" id="emoji-button" class="icon-button" aria-label="เลือกอีโมจิ" title="เลือกอีโมจิ" aria-haspopup="dialog" data-icon="smile"></button>
+              </div>
+              <button id="send-message" type="submit" class="primary-button" disabled><span>ส่งข้อความ</span><span data-icon="send"></span></button>
+            </div>
+          </form>
+          <p class="composer-hint"><kbd>Enter</kbd> เพื่อส่ง<span>·</span><kbd>Shift + Enter</kbd> เพื่อขึ้นบรรทัดใหม่</p>
+        </div>
+      </main>
+
+      <aside class="details" id="details-panel" aria-label="ข้อมูลห้อง">
+        <header class="details-header"><h2 id="details-title">ข้อมูลห้อง</h2><button type="button" id="close-details" class="icon-button compact" aria-label="ปิดข้อมูลห้อง" title="ปิดข้อมูลห้อง" data-icon="x"></button></header>
+        <div class="details-content" id="details-content"></div>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title">
+    <header class="dialog-header"><h2 id="dialog-title"></h2><button type="button" class="icon-button" id="close-dialog" aria-label="ปิด" data-icon="x"></button></header>
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>เปิด JavaScript เพื่อใช้งานวงคุย</noscript>
+</body>
+</html>
